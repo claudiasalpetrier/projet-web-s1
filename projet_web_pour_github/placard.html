@@ -23,6 +23,32 @@
     </header>
 
     <main>
+      <h1>Ce que j'ai chez moi</h1>
+      <p class="intro">Un reste de pommes, du beurre ? Dites-nous ce que vous avez, on vous propose un dessert.</p>
+
+      <section class="form-box" aria-labelledby="titre-formulaire">
+        <h2 id="titre-formulaire">Ce que j'ai sous la main</h2>
+        <form onsubmit="findRecipes(); return false;">
+          <div class="field-row">
+            <div class="field">
+              <label for="first-ingredient">Premier ingrédient</label>
+              <input type="text" id="first-ingredient" placeholder="ex : Banana" required aria-describedby="hint">
+            </div>
+            <div class="field">
+              <label for="second-ingredient">Deuxième ingrédient (facultatif)</label>
+              <input type="text" id="second-ingredient" placeholder="ex : Butter" aria-describedby="hint">
+            </div>
+          </div>
+          <p class="hint" id="hint">Les ingrédients sont en anglais, avec une majuscule : Banana, Apple, Butter, Egg, Lemon, Dark Chocolate…</p>
+          <button class="button" type="submit">Trouver un dessert</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="titre-resultats">
+        <h2 id="titre-resultats">Ce que vous pouvez préparer</h2>
+        <p class="message" id="pantry-message" aria-live="polite">Indiquez au moins un ingrédient pour commencer.</p>
+        <ul class="card-grid" id="pantry-grid"></ul>
+      </section>
       
     </main>
 
