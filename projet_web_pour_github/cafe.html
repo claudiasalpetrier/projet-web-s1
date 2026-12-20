@@ -26,6 +26,26 @@
       <h1>Les cafés</h1>
       <p class="intro">Une part de gâteau passe mieux avec un bon café. Plutôt chaud ou glacé ?</p>
 
+    <div class="form-box">
+      <h2>Trouvez votre café</h2>
+
+    <form onsubmit="searchCoffees(); return false;">
+      <div class="field">
+        <label for="coffee-name">Nom du café</label>
+        <input type="text" id="coffee-name"
+              placeholder="Ex : Latte, Cappuccino">
+      </div>
+      
+      <div class="field">
+        <label for="coffee-ingredient">Ingrédient</label>
+        <input type="text" id="coffee-ingredient"
+              placeholder="Ex : Milk, Chocolate">
+        <p class="hint">Les ingrédients sont à rechercher en anglais</p>
+      </div>
+
+      <button class="button" type="submit">Chercher</button>
+    </form>
+</div>
       <ul class="button-list">
         <li><button class="button selected" type="button" id="button-hot" onclick="loadCoffees('hot')">Cafés chauds</button></li>
         <li><button class="button light" type="button" id="button-iced" onclick="loadCoffees('iced')">Cafés glacés</button></li>

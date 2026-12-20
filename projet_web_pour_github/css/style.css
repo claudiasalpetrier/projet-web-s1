@@ -244,6 +244,12 @@ section h2 {
   margin-bottom: 0.6rem;
 }
 
+/* images des cafés */
+#coffee-grid .card img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
 .card a {
   display: block;
   color: var(--brun);
