@@ -85,7 +85,7 @@ async function searchFromForm() {
     showResults("Résultats pour « " + word + " »", keepSweetRecipes(recipes, true));
   } catch (error) {
     console.log(error);
-    showMessage("results-message", "La recherche a échoué. Vérifiez votre connexion.", true);
+    showMessage("results-message", "La recherche a échoué.", true);
   }
 }
 
