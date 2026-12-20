@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Les carnets de Mamie : recettes de pâtisseries maison et idées de cafés.">
-    <title>Accueil - Les carnets de Mamie</title>
+    <title>Accueil  Les carnets de Mamie</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/api.js" defer></script>
     <script src="js/accueil.js" defer></script>
@@ -23,6 +23,48 @@
     </header>
 
     <main>
+      <section class="cover" aria-labelledby="titre-accueil">
+        <h1 id="titre-accueil">Les carnets de Mamie</h1>
+        <p>Les gâteaux, les tartes et les petits plaisirs que Mamie a notés au fil des ans. Installez-vous, il y a du café sur le feu.</p>
+        <ul class="button-list">
+          <li><a class="button" href="patisseries.html">Voir toutes les recettes</a></li>
+          <li><a class="button light" href="cafe.html">Passer au café</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titre-fournee">
+        <h2 id="titre-fournee">Ça vient de sortir du four</h2>
+        <p class="message" id="fournee-message">Mamie fouille dans ses carnets…</p>
+        <ul class="card-grid" id="fournee-grid"></ul>
+        <ul class="button-list">
+          <li><button class="button light" type="button" onclick="showRandomDesserts()">Voir d'autres idées</button></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titre-rayons">
+        <h2 id="titre-rayons">Par où commencer ?</h2>
+        <ul class="button-list">
+          <li><a class="button light" href="patisseries.html?rayon=gateaux">Gâteaux</a></li>
+          <li><a class="button light" href="patisseries.html?rayon=tartes">Tartes</a></li>
+          <li><a class="button light" href="patisseries.html?rayon=crumbles">Crumbles</a></li>
+          <li><a class="button light" href="patisseries.html?rayon=pains">Pains</a></li>
+          <li><a class="button light" href="patisseries.html?rayon=petit-dej">Petit-déjeuner</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titre-cafe-du-jour">
+        <h2 id="titre-cafe-du-jour">Un café avec ça ?</h2>
+        <p class="message" id="cafe-message">Un instant, le café arrive…</p>
+        <ul class="card-grid" id="cafe-grid"></ul>
+      </section>
+
+      <section class="cover" aria-labelledby="titre-placard">
+        <h2 id="titre-placard">Un fond de placard à utiliser ?</h2>
+        <p>Dites-nous ce qu'il vous reste dans la cuisine, on vous trouve un dessert à faire avec.</p>
+        <ul class="button-list">
+          <li><a class="button" href="placard.html">Chercher avec mes ingrédients</a></li>
+        </ul>
+      </section>
 
     
     </main>
