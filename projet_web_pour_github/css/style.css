@@ -1,8 +1,3 @@
-/* =========================================================
-   Les carnets de Mamie - feuille de style commune
-   Mobile first : styles de base = mobile, media query en bas = desktop
-   ========================================================= */
-
 /* ---------- Variables (couleurs du carnet) ---------- */
 :root {
   --kraft: #d9b88f;          /* fond de la page : papier kraft */
