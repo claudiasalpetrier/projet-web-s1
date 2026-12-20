@@ -1,0 +1,371 @@
+/* =========================================================
+   Les carnets de Mamie - feuille de style commune
+   Mobile first : styles de base = mobile, media query en bas = desktop
+   ========================================================= */
+
+/* ---------- Variables (couleurs du carnet) ---------- */
+:root {
+  --kraft: #d9b88f;          /* fond de la page : papier kraft */
+  --papier: #fffbf0;         /* feuille du carnet */
+  --brun: #5c3a21;           /* couleur principale */
+  --brun-fonce: #3a2314;     /* texte et pied de page */
+  --caramel: #c8873a;        /* décorations */
+  --lien: #8a4f12;           /* liens (assez foncé pour être lisible) */
+  --rose: #f2c9b8;           /* étiquettes */
+  --sauge: #cfdcb8;          /* étiquettes vertes */
+  --creme: #f6ead2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--kraft);
+  color: var(--brun-fonce);
+  font-family: Georgia, serif;
+  font-size: 1rem;
+}
+
+/* Titres écrits "à la main" avec la police cursive par défaut */
+h1, h2, h3, .logo {
+  font-family: cursive;
+  color: var(--brun);
+}
+h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+h2 { font-size: 1.9rem; margin-bottom: 1rem; }
+h3 { font-size: 1.25rem; margin: 0.5rem 0; }
+
+p { margin-bottom: 0.75rem; line-height: 1.6; }
+a { color: var(--lien); }
+img { width: 100%; display: block; }
+
+/* ---------- En-tête ---------- */
+header.site-header {
+  background-color: var(--brun);
+  border-bottom: 6px double var(--caramel);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;     /* mobile : logo au-dessus du menu */
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  font-size: 2.2rem;
+  color: var(--creme);
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+nav a {
+  display: block;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--creme);
+  border-radius: 2rem;
+  color: var(--creme);
+  text-decoration: none;
+}
+
+nav a.active {
+  background-color: var(--creme);
+  color: var(--brun);
+  font-weight: bold;
+}
+
+/* ---------- La "feuille" du carnet ---------- */
+main {
+  flex: 1;
+  width: 95%;
+  max-width: 70rem;
+  margin: 1.5rem auto;
+  padding: 1.5rem 1rem 2rem 1.5rem;
+  background-color: var(--papier);
+  border: 2px solid var(--brun);
+  border-left: 1.2rem solid var(--brun);   /* la reliure du carnet */
+  border-radius: 0.5rem 1.5rem 1.5rem 0.5rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+section h2 {
+  border-bottom: 2px dashed var(--caramel);
+  padding-bottom: 0.3rem;
+}
+
+.intro {
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+/* Page de garde (accueil) */
+.cover {
+  text-align: center;
+  padding: 2rem 1rem;
+  background-color: var(--creme);
+  border: 6px double var(--brun);
+  border-radius: 1rem;
+}
+.cover h1 { font-size: 3rem; }
+.cover p { font-style: italic; font-size: 1.1rem; }
+
+/* ---------- Boutons ---------- */
+.button-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--brun);
+  border-radius: 2rem;
+  background-color: var(--brun);
+  color: var(--creme);
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.button.light {
+  background-color: var(--papier);
+  color: var(--brun);
+}
+
+.button.selected {
+  background-color: var(--caramel);
+  border-color: var(--caramel);
+  color: var(--brun-fonce);
+  font-weight: bold;
+}
+
+/* ---------- Grille de cartes ---------- */
+.card-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;       /* mobile : 1 colonne */
+  gap: 1.25rem;
+}
+
+.card {
+  height: 100%;
+  background-color: #ffffff;
+  border: 2px solid var(--brun);
+  border-radius: 1rem;
+  padding: 0.75rem;
+}
+
+.card img {
+  border-radius: 0.5rem;
+  border: 2px dashed var(--caramel);
+  background-color: var(--rose);
+}
+
+.card a {
+  display: block;
+  color: var(--brun);
+  text-decoration: none;
+}
+
+.card ul {
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+}
+
+/* ---------- Messages ---------- */
+.message {
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+.message.error {
+  color: #9b1c1c;
+  font-style: normal;
+  font-weight: bold;
+}
+
+/* ---------- Formulaires ---------- */
+.form-box {
+  background-color: var(--creme);
+  border: 2px dashed var(--brun);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-bottom: 2rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+label { font-weight: bold; }
+
+input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--brun);
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+}
+
+.hint {
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* ---------- Fiche recette ---------- */
+.recipe {
+  display: grid;
+  grid-template-columns: 1fr;       /* mobile : tout empilé */
+  grid-template-areas:
+    "title"
+    "photo"
+    "ingredients"
+    "steps"
+    "coffee";
+  gap: 1.5rem;
+}
+
+.recipe-title       { grid-area: title; }
+.recipe-photo       { grid-area: photo; }
+.recipe-ingredients { grid-area: ingredients; }
+.recipe-steps       { grid-area: steps; }
+.recipe-coffee      { grid-area: coffee; }
+
+.recipe-photo img {
+  border: 4px solid var(--brun);
+  border-radius: 1rem;
+}
+
+.recipe-ingredients,
+.recipe-steps,
+.recipe-coffee {
+  padding: 1rem;
+  border: 2px solid var(--brun);
+  border-radius: 1rem;
+}
+
+.recipe-ingredients { background-color: var(--sauge); }
+.recipe-steps       { background-color: #ffffff; }
+.recipe-coffee      { background-color: var(--rose); }
+
+.recipe-ingredients section,
+.recipe-steps section,
+.recipe-coffee section {
+  margin-bottom: 0;
+}
+
+.ingredient-list {
+  list-style: none;
+}
+.ingredient-list li {
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed var(--brun);
+}
+
+.instructions {
+  white-space: pre-line;   /* garde les retours à la ligne de l'API */
+  line-height: 1.7;
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tags li {
+  padding: 0.2rem 0.9rem;
+  border: 2px solid var(--brun);
+  border-radius: 2rem;
+  background-color: var(--rose);
+  font-size: 0.9rem;
+}
+
+/* ---------- Pied de page ---------- */
+footer {
+  background-color: var(--brun-fonce);
+  color: var(--creme);
+  text-align: center;
+  padding: 1.25rem 1rem;
+  font-size: 0.9rem;
+}
+footer a { color: var(--rose); }
+footer p { margin-bottom: 0.3rem; }
+
+/* =========================================================
+   Media queries
+   ========================================================= */
+@media screen and (min-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .field-row {
+    display: flex;
+    gap: 1rem;
+  }
+  .field-row .field {
+    flex: 1;
+  }
+}
+
+@media screen and (min-width: 900px) {
+  header.site-header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1rem 3rem;
+  }
+
+  main {
+    padding: 2rem 2.5rem 2.5rem 2.5rem;
+    border-left-width: 2rem;
+  }
+
+  h1 { font-size: 3.2rem; }
+  .cover { padding: 3.5rem 2rem; }
+  .cover h1 { font-size: 4rem; }
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Fiche recette : grille sur 2 axes */
+  .recipe {
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+      "title title"
+      "photo ingredients"
+      "steps coffee";
+    align-items: start;
+  }
+}

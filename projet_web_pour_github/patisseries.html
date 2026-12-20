@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Toutes les recettes de Mamie : gâteaux, tartes, crumbles et pains rangés par rayon.">
+    <title>Toutes les recettes - Les carnets de Mamie</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js" defer></script>
+    <script src="js/patisseries.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="index.html">Les carnets de Mamie</a>
+      <nav aria-label="Menu principal">
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="patisseries.html" class="active" aria-current="page">Toutes les recettes</a></li>
+            <li><a href="cafe.html">Les cafés</a></li>
+            <li><a href="placard.html">Ce que j'ai chez moi</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Toutes les recettes</h1>
+      <p class="intro">Feuilletez par thème, ou tapez le nom d'un gâteau. Les recettes sont en anglais, comme dans la base de données d'origine.</p>
+
+      <section class="form-box" aria-labelledby="titre-filtres">
+        <h2 id="titre-filtres">Vous cherchez quelque chose de précis ?</h2>
+        <form onsubmit="searchFromForm(); return false;">
+          <div class="field">
+            <label for="search-input">Nom de la recette</label>
+            <input type="search" id="search-input" placeholder="ex : chocolate, apple, banana" required>
+          </div>
+          <button class="button" type="submit">Chercher</button>
+        </form>
+
+        <h3 id="titre-rayons">Ou feuilleter par thème</h3>
+        <ul class="button-list" aria-labelledby="titre-rayons">
+          <li><button class="button light" type="button" id="button-tous" onclick="loadShelf('tous')">Tous les desserts</button></li>
+          <li><button class="button light" type="button" id="button-gateaux" onclick="loadShelf('gateaux')">Gâteaux</button></li>
+          <li><button class="button light" type="button" id="button-tartes" onclick="loadShelf('tartes')">Tartes</button></li>
+          <li><button class="button light" type="button" id="button-tourtes" onclick="loadShelf('tourtes')">Tourtes et pies</button></li>
+          <li><button class="button light" type="button" id="button-crumbles" onclick="loadShelf('crumbles')">Crumbles</button></li>
+          <li><button class="button light" type="button" id="button-pains" onclick="loadShelf('pains')">Pains</button></li>
+          <li><button class="button light" type="button" id="button-petit-dej" onclick="loadShelf('petit-dej')">Petit-déjeuner</button></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="titre-resultats">
+        <h2 id="titre-resultats">Tous les desserts</h2>
+        <p class="message" id="results-message" aria-live="polite">Chargement…</p>
+        <ul class="card-grid" id="results-grid"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Recettes : <a href="https://www.themealdb.com">TheMealDB</a></p>
+      <p>Cafés : <a href="https://sampleapis.com">SampleAPIs</a></p>
+      <p>Projet de programmation web, IMAC1 2026</p>
+    </footer>
+  </body>
+</html>

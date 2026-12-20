@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Les cafés de Mamie : la carte des cafés chauds et glacés.">
+    <title>Les cafés - Les carnets de Mamie</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js" defer></script>
+    <script src="js/cafe.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="index.html">Les carnets de Mamie</a>
+      <nav aria-label="Menu principal">
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="patisseries.html">Toutes les recettes</a></li>
+            <li><a href="cafe.html" class="active" aria-current="page">Les cafés</a></li>
+            <li><a href="placard.html">Ce que j'ai chez moi</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Les cafés</h1>
+      <p class="intro">Une part de gâteau passe mieux avec un bon café. Plutôt chaud ou glacé ?</p>
+
+      <ul class="button-list">
+        <li><button class="button selected" type="button" id="button-hot" onclick="loadCoffees('hot')">Cafés chauds</button></li>
+        <li><button class="button light" type="button" id="button-iced" onclick="loadCoffees('iced')">Cafés glacés</button></li>
+      </ul>
+
+      <section aria-labelledby="titre-carte">
+        <h2 id="titre-carte">Cafés chauds</h2>
+        <p class="message" id="coffee-message" aria-live="polite">Un instant, le café arrive…</p>
+        <ul class="card-grid" id="coffee-grid"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Recettes : <a href="https://www.themealdb.com">TheMealDB</a></p>
+      <p>Cafés : <a href="https://sampleapis.com">SampleAPIs</a></p>
+      <p>Projet de programmation web, IMAC1 2026</p>
+    </footer>
+  </body>
+</html>
