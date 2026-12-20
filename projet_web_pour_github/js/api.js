@@ -19,6 +19,7 @@ async function getMeals(path) {
     return [];                                    
   }
   return data.meals;                              
+}
 
 //pour recup dessert /cat
 async function getRecipesByCategory(category) {
@@ -58,6 +59,7 @@ function showMessage(elementId, text, isError) {
   element.innerHTML = text;                           
   if (isError) {
     element.className = "message error";              
+  } else {
     element.className = "message";             
   }
 }
