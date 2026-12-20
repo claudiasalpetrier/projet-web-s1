@@ -23,6 +23,37 @@
     </header>
 
     <main>
+      <p><a href="patisseries.html">← Retour aux recettes</a></p>
+      <p class="message" id="recipe-message" aria-live="polite">On cherche la recette…</p>
+      <article class="recipe" id="recipe" hidden>
+        <header class="recipe-title">
+          <h1 id="recipe-name" lang="en"></h1>
+          <ul class="tags" id="recipe-tags" aria-label="Catégorie et origine"></ul>
+        </header>
+
+        <figure class="recipe-photo">
+          <img id="recipe-image" src="" alt="">
+        </figure>
+
+        <section class="recipe-ingredients" aria-labelledby="titre-ingredients">
+          <h2 id="titre-ingredients">Ingrédients</h2>
+          <ul class="ingredient-list" id="ingredient-list" lang="en"></ul>
+        </section>
+
+        <section class="recipe-steps" aria-labelledby="titre-etapes">
+          <h2 id="titre-etapes">Préparation</h2>
+          <p class="instructions" id="instructions" lang="en"></p>
+          <p id="video-link"></p>
+        </section>
+
+        <aside class="recipe-coffee" aria-labelledby="titre-cafe-associe">
+          <section>
+            <h2 id="titre-cafe-associe">Et pour l'accompagner ?</h2>
+            <div id="coffee-suggestion" lang="en"></div>
+            <p><a href="cafe.html">Voir tous les cafés</a></p>
+          </section>
+        </aside>
+      </article>
     
     </main>
 
