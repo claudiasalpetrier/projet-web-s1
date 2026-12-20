@@ -1,0 +1,41 @@
+// accueil = recette au hasard + caf au hasard 
+let allDesserts = [];
+
+function showRandomDesserts() {//choisi 3 au hard//
+  const first = randomIndex(allDesserts.length);
+  let second = randomIndex(allDesserts.length);
+  while (second === first) {
+    second = randomIndex(allDesserts.length);
+  }
+  let third = randomIndex(allDesserts.length);
+  while (third === first || third === second) {
+    third = randomIndex(allDesserts.length);
+  }
+  displayRecipeCards("fournee-grid", [allDesserts[first], allDesserts[second], allDesserts[third]]);
+}
+
+async function loadDesserts() {
+  try {
+    allDesserts = await getRecipesByCategory("Dessert");
+    showMessage("fournee-message", "", false);
+    showRandomDesserts();
+  } catch (error) {
+    console.log(error);
+    showMessage("fournee-message", "Oups, impossible de charger les recettes pour le moment. Réessayez dans un instant.", true);
+  }
+}
+
+async function loadCoffeeOfTheDay() {// pareil pour coffee//
+  try {
+    const coffees = await getCoffees("hot");
+    const coffee = coffees[randomIndex(coffees.length)];
+    showMessage("cafe-message", "", false);
+    document.getElementById("cafe-grid").innerHTML = createCoffeeCard(coffee);
+  } catch (error) {
+    console.log(error);
+    showMessage("cafe-message", "Impossible de charger le café pour le moment.", true);
+  }
+}
+
+loadDesserts();
+loadCoffeeOfTheDay();
