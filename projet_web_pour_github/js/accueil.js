@@ -28,9 +28,20 @@ async function loadDesserts() {
 async function loadCoffeeOfTheDay() {// pareil pour coffee//
   try {
     const coffees = await getCoffees("hot");
-    const coffee = coffees[randomIndex(coffees.length)];
+    const first = randomIndex(coffees.length);
+    let second = randomIndex(coffees.length);
+    while (second === first) {
+      second = randomIndex(coffees.length);
+    }
+    let third = randomIndex(coffees.length);
+    while (third === first || third === second) {
+      third = randomIndex(coffees.length);
+    }
     showMessage("cafe-message", "", false);
-    document.getElementById("cafe-grid").innerHTML = createCoffeeCard(coffee);
+    document.getElementById("cafe-grid").innerHTML =
+      createCoffeeCard(coffees[first]) +
+      createCoffeeCard(coffees[second]) +
+      createCoffeeCard(coffees[third]);
   } catch (error) {
     console.log(error);
     showMessage("cafe-message", "Impossible de charger le café pour le moment.", true);
