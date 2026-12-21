@@ -16,7 +16,14 @@ async function loadCoffees(type) {
 
   try {
   const coffees = await getCoffees(type);
-  allCoffees = coffees;
+  //on enleve lemonde... car pas des cafes
+  const notCoffees = ["Orange Juice", "Frozen Lemonade", "Lemonade"];
+  allCoffees = [];
+  for (let i = 0; i < coffees.length; i++) {
+    if (!notCoffees.includes(coffees[i].title)) {
+      allCoffees.push(coffees[i]);
+    }
+  }
   searchCoffees();
   } catch (error) {
     console.log(error);
