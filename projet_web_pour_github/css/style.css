@@ -237,6 +237,13 @@ section h2 {
   border-color: var(--caramel);
 }
 
+/*carte sans lien=cafe */
+.card:not(:has(a)):hover {
+  transform: none;
+  box-shadow: var(--ombre);
+  border-color: rgba(92, 58, 33, 0.3);
+}
+
 .card img {
   border-radius: 0.65rem;
   border: 2px dashed rgba(200, 135, 58, 0.6);
