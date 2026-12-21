@@ -27,7 +27,14 @@ async function loadDesserts() {
 
 async function loadCoffeeOfTheDay() {// pareil pour coffee//
   try {
-    const coffees = await getCoffees("hot");
+    const allDrinks = await getCoffees("hot");
+    const notCoffees = ["Orange Juice", "Frozen Lemonade", "Lemonade"];
+    const coffees = [];
+    for (let i = 0; i < allDrinks.length; i++) {
+      if (!notCoffees.includes(allDrinks[i].title)) {
+        coffees.push(allDrinks[i]);
+      }
+    }
     const first = randomIndex(coffees.length);
     let second = randomIndex(coffees.length);
     while (second === first) {
